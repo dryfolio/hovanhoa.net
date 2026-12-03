@@ -3,7 +3,6 @@
 import { type CSSProperties, useEffect, useState } from 'react'
 import {
     RiBookOpenLine,
-    RiBookShelfLine,
     RiFilmLine,
     RiImageLine,
     RiMusic2Line,
@@ -14,7 +13,6 @@ import {
 import {
     BASE_URL,
     BLOG_URL,
-    BOOK_URL,
     GALLERY_URL,
     INSIGHT_URL,
     MOVIE_URL,
@@ -68,14 +66,6 @@ const FAMILY: FamilyApp[] = [
         href: MUSIC_URL,
         tone: '#6b5ca5',
         icon: RiMusic2Line,
-    },
-    {
-        name: 'book',
-        tag: 'Reading',
-        desc: 'The reading list — finished, in progress, and next up.',
-        href: BOOK_URL,
-        tone: '#2f6a4c',
-        icon: RiBookShelfLine,
     },
     {
         name: 'movie',

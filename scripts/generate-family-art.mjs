@@ -35,10 +35,6 @@ const ART = {
         seed: 19,
         ramp: ['#ebe5fb', '#bba9ef', '#8a6fdb', '#5a43a8', '#221846'],
     },
-    book: {
-        seed: 5,
-        ramp: ['#e6f2e1', '#a9d3ab', '#68a77a', '#3e7a55', '#163222'],
-    },
     movie: {
         seed: 23,
         ramp: ['#fbe7e2', '#f0ab9c', '#d4664f', '#9a3626', '#3d1610'],
