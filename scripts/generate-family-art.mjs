@@ -3,7 +3,7 @@
 // Chrome (no npm deps), so the art is reproducible from the palettes below.
 //
 //   node scripts/generate-family-art.mjs            # every site
-//   node scripts/generate-family-art.mjs movie      # just these
+//   node scripts/generate-family-art.mjs music      # just these
 //
 // Output: public/family/<name>-art.webp (1600×1000)
 
@@ -34,10 +34,6 @@ const ART = {
     music: {
         seed: 19,
         ramp: ['#ebe5fb', '#bba9ef', '#8a6fdb', '#5a43a8', '#221846'],
-    },
-    movie: {
-        seed: 23,
-        ramp: ['#fbe7e2', '#f0ab9c', '#d4664f', '#9a3626', '#3d1610'],
     },
     status: {
         seed: 13,

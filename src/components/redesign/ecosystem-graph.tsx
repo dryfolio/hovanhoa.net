@@ -111,17 +111,6 @@ const Doc = (p: IconProps) => (
         <path d="M14 3v5h5M9 13h6M9 17h6" />
     </svg>
 )
-const Film = (p: IconProps) => (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}>
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <path d="M7 3v18M17 3v18M3 8h4M3 12h18M3 16h4M17 8h4M17 16h4" />
-    </svg>
-)
-const Library = (p: IconProps) => (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}>
-        <path d="M3 21h18M4 21V10l8-6 8 6v11M9 21v-7h6v7" />
-    </svg>
-)
 
 /* ----------------------------------------------------------------- model */
 
@@ -161,18 +150,16 @@ const RAW_NODES: { id: string; x: number; y: number; data: GNodeData }[] = [
     { id: 'gallery', x: 40, y: 170, data: { label: 'gallery', sub: 'photos', kind: 'app', Icon: Image, href: 'https://gallery.hovanhoa.net', live: true } },
     { id: 'music', x: 150, y: 450, data: { label: 'music', sub: 'now playing', kind: 'app', Icon: Note, href: 'https://music.hovanhoa.net', live: true } },
     { id: 'info', x: 360, y: 350, data: { label: 'info', sub: 'contact card', kind: 'app', Icon: Card, href: 'https://info.hovanhoa.net', live: true } },
-    { id: 'movie', x: 690, y: 300, data: { label: 'movie', sub: 'watch log', kind: 'app', Icon: Film, href: 'https://movie.hovanhoa.net', live: true } },
     // external services
     { id: 'wakatime', x: 380, y: 30, data: { label: 'wakatime', sub: 'coding stats', kind: 'service', Icon: Clock } },
     { id: 'github', x: 560, y: 250, data: { label: 'github', sub: 'actions / repos', kind: 'service', Icon: GitHub } },
     { id: 'cloudinary', x: 30, y: 350, data: { label: 'cloudinary', sub: 'image cdn', kind: 'service', Icon: Box } },
     { id: 'spotify', x: 330, y: 500, data: { label: 'spotify', sub: 'listening api', kind: 'service', Icon: Note2 } },
-    { id: 'wikipedia', x: 720, y: 430, data: { label: 'wikipedia', sub: 'film posters', kind: 'service', Icon: Library } },
     // platform (used by everything)
     { id: 'cloudflare', x: 470, y: 360, data: { label: 'cloudflare', sub: 'hosting · dns · analytics', kind: 'platform', Icon: Cloud } },
 ]
 
-const APPS = ['home', 'blog', 'insight', 'status', 'gallery', 'music', 'info', 'movie']
+const APPS = ['home', 'blog', 'insight', 'status', 'gallery', 'music', 'info']
 
 const RAW_EDGES: { s: string; t: string; kind: Kind; dir?: boolean }[] = [
     // every app is hosted on cloudflare workers
@@ -189,7 +176,6 @@ const RAW_EDGES: { s: string; t: string; kind: Kind; dir?: boolean }[] = [
     { s: 'insight', t: 'cloudflare', kind: 'data', dir: true },
     { s: 'gallery', t: 'cloudinary', kind: 'data', dir: true },
     { s: 'music', t: 'spotify', kind: 'data', dir: true },
-    { s: 'movie', t: 'wikipedia', kind: 'data', dir: true },
     { s: 'status', t: 'github', kind: 'data', dir: true },
     // home cross-links to every app (the nav)
     ...APPS.filter((a) => a !== 'home').map((a) => ({

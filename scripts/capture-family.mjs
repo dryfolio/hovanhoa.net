@@ -14,7 +14,7 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-const SITES = ['blog', 'insight', 'gallery', 'music', 'movie', 'status']
+const SITES = ['blog', 'insight', 'gallery', 'music', 'status']
 const CHROME =
     process.env.CHROME ||
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
